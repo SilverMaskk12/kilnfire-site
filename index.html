@@ -129,6 +129,8 @@ h3 { font-weight: 650; font-size: 1.2rem; line-height: 1.25; }
 .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 28px var(--glow); filter: brightness(1.06); }
 .btn-lg { padding: 1rem 1.6rem; font-size: 1.05rem; }
 .btn-sm { padding: 0.55rem 1rem; font-size: 0.9rem; }
+.btn-ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--accent); }
 .btn-off, .btn-off:hover {
   background: transparent;
   color: var(--muted);
@@ -330,9 +332,9 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
       <p class="lede">Pick a version, tick Optimization, press Play. Kilnfire downloads the game, Fabric and the performance mods for you.</p>
       <div class="cta-row">
         <a class="btn btn-lg" data-download href="#get-kilnfire">Download for Windows</a>
-        <button class="btn btn-lg btn-off" type="button" disabled>macOS comes later</button>
+        <a class="btn btn-lg btn-ghost" href="#get-kilnfire">Download for Mac</a>
       </div>
-      <p class="fine">Windows 10 and 11, 64-bit.</p>
+      <p class="fine">Windows 10 and 11 (64-bit), and macOS 11 (Big Sur) or newer.</p>
     </div>
 
     <figure class="mock">
@@ -460,7 +462,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
       <div class="section-head">
         <p class="eyebrow">Download</p>
         <h2>Get Kilnfire</h2>
-        <p>Choose your system. The Windows version is ready. The Mac version comes later.</p>
+        <p>Choose your system. Both versions are ready.</p>
       </div>
       <div class="dl-grid">
         <div class="os-card live">
@@ -469,7 +471,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
           <p class="file">Kilnfire-Installer.exe · version 0.1.0</p>
           <a class="btn btn-lg" data-download href="#get-kilnfire">Download for Windows</a>
           <p class="notice" id="dl-note" hidden>The installer file has not been uploaded yet, so this button has no link. Check back soon.</p>
-          <p class="notice" id="os-note" hidden>You are on a Mac. This installer only runs on Windows. The macOS version comes later.</p>
+          <p class="notice" id="os-note" hidden>You are on a Mac. This installer only runs on Windows. Use the Mac download in the card next to this one.</p>
           <ul class="facts">
             <li>Windows 10 and 11, 64-bit</li>
             <li>Installs for your user only, no administrator rights needed</li>
@@ -478,14 +480,21 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
           </ul>
           <p class="smart"><b>If Windows says "Windows protected your PC":</b> the installer is not code-signed yet. Click More info, then Run anyway. Do this only for the file you downloaded from this page.</p>
         </div>
-        <div class="os-card">
+        <div class="os-card live" id="mac-card">
           <p class="eyebrow">macOS</p>
           <h3>Kilnfire for Mac</h3>
-          <p class="file">Not available yet</p>
-          <button class="btn btn-lg btn-off" type="button" disabled>Coming later</button>
+          <p class="file">Kilnfire-mac-x64.dmg · Kilnfire-mac-arm64.dmg · version 0.1.0</p>
+          <div class="cta-row">
+            <a class="btn btn-lg" data-mac="x64" href="#get-kilnfire">Mac with Intel</a>
+            <a class="btn btn-lg btn-ghost" data-mac="arm64" href="#get-kilnfire">Mac with Apple chip</a>
+          </div>
           <ul class="facts">
-            <li>Planned after the Windows version is finished</li>
+            <li>macOS 11 (Big Sur) or newer</li>
+            <li>Not sure which one? Click the Apple menu, then About This Mac. It says either Intel or Apple M1, M2, M3 and so on.</li>
+            <li>Open the .dmg and drag Kilnfire into Applications</li>
+            <li>Needs an internet connection for the first start</li>
           </ul>
+          <p class="smart"><b>If macOS refuses to open it:</b> the app is not signed by Apple yet. Right-click Kilnfire, choose Open, then click Open again. If it says the app is damaged, open Terminal and run <code>xattr -cr /Applications/Kilnfire.app</code>, then try again.</p>
         </div>
       </div>
     </div>
@@ -502,6 +511,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
           <h3>Works today</h3>
           <ul>
             <li>Windows installer with desktop shortcut</li>
+            <li>macOS app for Intel and Apple chips, macOS 11 and newer</li>
             <li>Vanilla and Fabric profiles for any release version</li>
             <li>Optimization with the mods listed above</li>
             <li>Modrinth search, and one-click install into a Fabric profile</li>
@@ -513,9 +523,8 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
           <h3>Planned</h3>
           <ul>
             <li>Microsoft sign-in and changing the skin on your account</li>
-            <li>macOS version</li>
             <li>Forge and NeoForge mod installs</li>
-            <li>An Kilnfire menu inside the game, with a Mods tab</li>
+            <li>A Kilnfire menu inside the game, with a Mods tab</li>
           </ul>
         </div>
       </div>
@@ -547,12 +556,12 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
           <p>Not from inside Kilnfire yet. You can preview skins in Kilnfire and upload the PNG file on minecraft.net.</p>
         </details>
         <details>
-          <summary>Will there be a Mac version?</summary>
-          <p>Yes, later. The Windows version comes first.</p>
+          <summary>Is there a Mac version?</summary>
+          <p>Yes, it is available now. Download it from the Mac card above. It needs macOS 11 (Big Sur) or newer and comes as two files, one for Intel Macs and one for Apple chips. It is not signed by Apple yet, so the first start needs a right-click and Open.</p>
         </details>
         <details>
           <summary>How do I uninstall Kilnfire?</summary>
-          <p>Open Windows Settings, go to Apps, find Kilnfire and choose Uninstall.</p>
+          <p>On Windows, open Settings, go to Apps, find Kilnfire and choose Uninstall. On a Mac, drag Kilnfire from Applications to the Bin.</p>
         </details>
       </div>
     </div>
@@ -569,6 +578,10 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
 <script>
   // Paste the link to Kilnfire-Installer.exe between the quotes once the file is uploaded.
   var DOWNLOAD_URL = "https://github.com/SilverMaskk12/Kilnfire-installer/releases/latest/download/Kilnfire-Installer.exe";
+  var MAC_URLS = {
+    x64: "https://github.com/SilverMaskk12/Kilnfire-installer/releases/latest/download/Kilnfire-mac-x64.dmg",
+    arm64: "https://github.com/SilverMaskk12/Kilnfire-installer/releases/latest/download/Kilnfire-mac-arm64.dmg"
+  };
 
   (function () {
     var note = document.getElementById('dl-note');
@@ -580,6 +593,12 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
       } else {
         a.addEventListener('click', function () { note.hidden = false; });
       }
+    });
+
+    document.querySelectorAll('[data-mac]').forEach(function (a) {
+      a.href = MAC_URLS[a.getAttribute('data-mac')];
+      a.target = '_blank';
+      a.rel = 'noopener';
     });
 
     var onMac = false;
