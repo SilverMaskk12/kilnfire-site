@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Ember is a Minecraft Java launcher with profiles, one-click optimization mods, a Modrinth mod library and a skin browser.">
-<title>Ember Launcher</title>
+<meta name="description" content="Kilnfire is a Minecraft Java launcher with profiles, one-click optimization mods, a Modrinth mod library and a skin browser.">
+<title>Kilnfire Launcher</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -17,18 +17,18 @@
   --font-mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
 
   /* dark is the default look, matching the launcher */
-  --bg: #150f10;
-  --surface: #1e1617;
-  --surface-2: #281e1f;
-  --line: #3a2c2c;
-  --fg: #f6eee8;
-  --muted: #b3a39a;
-  --accent: #ff8a3d;
-  --accent-ink: #1d0d03;
-  --accent-text: #ff9d5c;
-  --glow: rgba(255, 138, 61, 0.2);
-  --glow-2: rgba(255, 195, 107, 0.09);
-  --focus: #ffc36b;
+  --bg: #130d12;
+  --surface: #1c1419;
+  --surface-2: #271b22;
+  --line: #3a2a33;
+  --fg: #f7eef2;
+  --muted: #b5a2ac;
+  --accent: #ff4d73;
+  --accent-ink: #2a0510;
+  --accent-text: #ff7a95;
+  --glow: rgba(255, 77, 115, 0.2);
+  --glow-2: rgba(255, 176, 46, 0.09);
+  --focus: #ffb02e;
 
   /* the drawing of the launcher keeps the launcher's own dark colors in both themes */
   --m-bg: #0f0f13;
@@ -45,30 +45,30 @@
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg: #fbf5ef;
+    --bg: #fcf4f6;
     --surface: #ffffff;
-    --surface-2: #f6ece3;
-    --line: #e6d5c8;
-    --fg: #25181a;
-    --muted: #6f5d56;
-    --accent-text: #b13f06;
-    --glow: rgba(255, 138, 61, 0.22);
-    --glow-2: rgba(255, 195, 107, 0.3);
-    --focus: #b13f06;
+    --surface-2: #f8e9ee;
+    --line: #ecd3dc;
+    --fg: #26151c;
+    --muted: #6e5560;
+    --accent-text: #c0123f;
+    --glow: rgba(255, 77, 115, 0.22);
+    --glow-2: rgba(255, 176, 46, 0.3);
+    --focus: #c0123f;
     color-scheme: light;
   }
 }
 :root[data-theme="light"] {
-  --bg: #fbf5ef;
+  --bg: #fcf4f6;
   --surface: #ffffff;
-  --surface-2: #f6ece3;
-  --line: #e6d5c8;
-  --fg: #25181a;
-  --muted: #6f5d56;
-  --accent-text: #b13f06;
-  --glow: rgba(255, 138, 61, 0.22);
-  --glow-2: rgba(255, 195, 107, 0.3);
-  --focus: #b13f06;
+  --surface-2: #f8e9ee;
+  --line: #ecd3dc;
+  --fg: #26151c;
+  --muted: #6e5560;
+  --accent-text: #c0123f;
+  --glow: rgba(255, 77, 115, 0.22);
+  --glow-2: rgba(255, 176, 46, 0.3);
+  --focus: #c0123f;
   color-scheme: light;
 }
 
@@ -185,9 +185,9 @@ h3 { font-weight: 650; font-size: 1.2rem; line-height: 1.25; }
 .m-brand { font: 800 16px/1 var(--font-display); padding: 4px 8px 16px; }
 .m-brand span { color: var(--accent); }
 .m-nav { padding: 8px 10px; border-radius: 8px; color: var(--m-muted); font-weight: 600; }
-.m-nav.on { color: var(--m-fg); background: rgba(255, 138, 61, 0.16); box-shadow: inset 3px 0 0 var(--accent); }
+.m-nav.on { color: var(--m-fg); background: rgba(255, 77, 115, 0.16); box-shadow: inset 3px 0 0 var(--accent); }
 .m-chip { margin-top: auto; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 10px; background: var(--m-card); border: 1px solid var(--m-line); }
-.m-chip i { width: 26px; height: 26px; border-radius: 6px; background: linear-gradient(135deg, #ff8a3d, #ffc36b); flex-shrink: 0; }
+.m-chip i { width: 26px; height: 26px; border-radius: 6px; background: linear-gradient(135deg, #ffb02e, #ff4d73); flex-shrink: 0; }
 .m-chip b { display: block; font-size: 12px; }
 .m-chip small { color: var(--m-muted); font-size: 11px; }
 .m-main { padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -201,7 +201,7 @@ h3 { font-weight: 650; font-size: 1.2rem; line-height: 1.25; }
   flex-direction: column;
   justify-content: flex-end;
   gap: 4px;
-  background: radial-gradient(260px 160px at 85% 30%, rgba(255, 138, 61, 0.35), transparent 70%), linear-gradient(135deg, #1c1523, #14141b);
+  background: radial-gradient(260px 160px at 85% 30%, rgba(255, 77, 115, 0.35), transparent 70%), linear-gradient(135deg, #1c1523, #14141b);
   border: 1px solid var(--m-line);
 }
 .m-hero small { color: var(--accent); font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
@@ -217,7 +217,7 @@ h3 { font-weight: 650; font-size: 1.2rem; line-height: 1.25; }
 .m-bar { padding: 12px; border-radius: 12px; background: var(--m-card); border: 1px solid var(--m-line); display: flex; flex-direction: column; gap: 8px; }
 .m-bar-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; }
 .m-track { height: 6px; border-radius: 99px; background: var(--m-card-2); overflow: hidden; }
-.m-fill { height: 100%; width: 64%; border-radius: 99px; background: linear-gradient(90deg, #ff8a3d, #ffc36b); }
+.m-fill { height: 100%; width: 64%; border-radius: 99px; background: linear-gradient(90deg, #ffb02e, #ff4d73); }
 .mock figcaption { margin-top: 12px; color: var(--muted); font-size: 0.82rem; }
 
 /* Features */
@@ -297,38 +297,39 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="fl-a" x1="0" y1="28" x2="0" y2="232" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffd27a"/><stop offset="0.5" stop-color="#ff8a3d"/><stop offset="1" stop-color="#e8481b"/>
+    <linearGradient id="mk-a" x1="0" y1="48" x2="0" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff3d6e"/>
     </linearGradient>
-    <linearGradient id="fl-b" x1="0" y1="108" x2="0" y2="224" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#ffc36b"/>
+    <linearGradient id="mk-b" x1="0" y1="138" x2="0" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff3c9"/><stop offset="1" stop-color="#ffb02e"/>
     </linearGradient>
-    <symbol id="flame" viewBox="0 0 256 256">
-      <path fill="url(#fl-a)" d="M128 28C150 70 205 100 205 160C205 205 170 232 128 232C86 232 51 205 51 160C51 128 70 108 86 92C88 112 98 124 110 128C104 96 112 58 128 28Z"/>
-      <path fill="url(#fl-b)" d="M128 108C140 134 170 150 170 184C170 210 152 224 128 224C104 224 86 210 86 184C86 160 108 146 128 108Z"/>
+    <symbol id="mark" viewBox="0 0 256 256">
+      <path fill="url(#mk-a)" fill-rule="evenodd" d="M64 212V112A64 64 0 0 1 192 112V212Z M92 212V114A36 36 0 0 1 164 114V212Z"/>
+      <rect x="48" y="212" width="160" height="12" rx="6" fill="url(#mk-a)"/>
+      <path fill="url(#mk-b)" d="M128 138L148 174L128 206L108 174Z"/>
     </symbol>
   </defs>
 </svg>
 
 <div class="top" id="top">
   <header class="wrap bar">
-    <a class="logo" href="#top"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#flame" width="256" height="256"/></svg><span>Ember</span></a>
+    <a class="logo" href="#top"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#mark" width="256" height="256"/></svg><span>Kilnfire</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#features">Features</a>
       <a href="#optimization">Optimization</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-sm" href="#get-ember">Download</a>
+    <a class="btn btn-sm" href="#get-kilnfire">Download</a>
   </header>
 
   <div class="wrap hero">
     <div class="hero-copy">
       <p class="eyebrow">A launcher for Minecraft: Java Edition</p>
       <h1>Minecraft, already tuned.</h1>
-      <p class="lede">Pick a version, tick Optimization, press Play. Ember downloads the game, Fabric and the performance mods for you.</p>
+      <p class="lede">Pick a version, tick Optimization, press Play. Kilnfire downloads the game, Fabric and the performance mods for you.</p>
       <div class="cta-row">
-        <a class="btn btn-lg" data-download href="#get-ember">Download for Windows</a>
+        <a class="btn btn-lg" data-download href="#get-kilnfire">Download for Windows</a>
         <button class="btn btn-lg btn-off" type="button" disabled>macOS comes later</button>
       </div>
       <p class="fine">Windows 10 and 11, 64-bit.</p>
@@ -337,7 +338,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
     <figure class="mock">
       <div class="mock-win" aria-hidden="true">
         <div class="m-side">
-          <div class="m-brand">Em<span>ber</span></div>
+          <div class="m-brand">Kiln<span>fire</span></div>
           <div class="m-nav on">Home</div>
           <div class="m-nav">Profiles</div>
           <div class="m-nav">Mods</div>
@@ -349,10 +350,10 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
           <div class="m-hero">
             <small>Welcome back</small>
             <b>Player</b>
-            <svg viewBox="0 0 256 256"><use href="#flame" width="256" height="256"/></svg>
+            <svg viewBox="0 0 256 256"><use href="#mark" width="256" height="256"/></svg>
           </div>
           <div class="m-profile">
-            <span class="m-ico"><svg viewBox="0 0 256 256"><use href="#flame" width="256" height="256"/></svg></span>
+            <span class="m-ico"><svg viewBox="0 0 256 256"><use href="#mark" width="256" height="256"/></svg></span>
             <div><b>Survival</b><small>1.21.11 · Fabric · Optimized</small></div>
             <span class="m-play">Play</span>
           </div>
@@ -371,7 +372,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
   <section class="band" id="features">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">What Ember does</p>
+        <p class="eyebrow">What Kilnfire does</p>
         <h2>Everything between the installer and the title screen</h2>
       </div>
       <div class="features">
@@ -383,7 +384,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
         <article class="feature">
           <p class="eyebrow">Optimization</p>
           <h3>Fast mods with one tick</h3>
-          <p>Tick Optimization and Ember installs Sodium, Lithium, FerriteCore and more for your exact version. The full list is below.</p>
+          <p>Tick Optimization and Kilnfire installs Sodium, Lithium, FerriteCore and more for your exact version. The full list is below.</p>
         </article>
         <article class="feature">
           <p class="eyebrow">On-screen counters</p>
@@ -398,12 +399,12 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
         <article class="feature">
           <p class="eyebrow">Skins</p>
           <h3>Skins you can look at first</h3>
-          <p>Look up a player by name, load a PNG file, or browse SkinMC, NameMC and Planet Minecraft inside Ember. Downloaded skins appear on a 3D model that walks and turns.</p>
+          <p>Look up a player by name, load a PNG file, or browse SkinMC, NameMC and Planet Minecraft inside Kilnfire. Downloaded skins appear on a 3D model that walks and turns.</p>
         </article>
         <article class="feature">
           <p class="eyebrow">Control</p>
           <h3>Progress, logs and a Stop button</h3>
-          <p>See what Ember is downloading, read the log if something fails, and press Stop to cancel a start or close the game.</p>
+          <p>See what Kilnfire is downloading, read the log if something fails, and press Stop to cancel a start or close the game.</p>
         </article>
       </div>
     </div>
@@ -414,7 +415,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
       <div class="section-head">
         <p class="eyebrow">Optimization</p>
         <h2>One tick installs the fast mods</h2>
-        <p>Optimization works with Fabric profiles. Ember looks up each mod on Modrinth for the Minecraft version you picked, checks the file against its published checksum, and skips any mod that does not exist for that version.</p>
+        <p>Optimization works with Fabric profiles. Kilnfire looks up each mod on Modrinth for the Minecraft version you picked, checks the file against its published checksum, and skips any mod that does not exist for that version.</p>
       </div>
       <dl class="mods">
         <div class="mod"><dt>Sodium</dt><dd>A new rendering engine that raises frame rates.</dd></div>
@@ -427,7 +428,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
         <div class="mod"><dt>Mod Menu</dt><dd>Lists your installed mods in the game menu.</dd></div>
         <div class="mod"><dt>Modern Keystrokes</dt><dd>Keys, CPS, FPS and ping on screen.</dd></div>
       </dl>
-      <p class="opt-note">Mods you install yourself from the Mods tab stay in place. Ember only removes the mods it installed.</p>
+      <p class="opt-note">Mods you install yourself from the Mods tab stay in place. Kilnfire only removes the mods it installed.</p>
     </div>
   </section>
 
@@ -439,7 +440,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
       </div>
       <ol class="steps">
         <li class="step">
-          <h3>Install Ember</h3>
+          <h3>Install Kilnfire</h3>
           <p>Run the Windows installer. It adds a desktop shortcut and a Start menu entry.</p>
         </li>
         <li class="step">
@@ -454,19 +455,19 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
     </div>
   </section>
 
-  <section class="band band-alt" id="get-ember">
+  <section class="band band-alt" id="get-kilnfire">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Download</p>
-        <h2>Get Ember</h2>
+        <h2>Get Kilnfire</h2>
         <p>Choose your system. The Windows version is ready. The Mac version comes later.</p>
       </div>
       <div class="dl-grid">
         <div class="os-card live">
           <p class="eyebrow">Windows</p>
-          <h3>Ember for Windows</h3>
-          <p class="file">Ember-Installer.exe · version 0.1.0</p>
-          <a class="btn btn-lg" data-download href="#get-ember">Download for Windows</a>
+          <h3>Kilnfire for Windows</h3>
+          <p class="file">Kilnfire-Installer.exe · version 0.1.0</p>
+          <a class="btn btn-lg" data-download href="#get-kilnfire">Download for Windows</a>
           <p class="notice" id="dl-note" hidden>The installer file has not been uploaded yet, so this button has no link. Check back soon.</p>
           <p class="notice" id="os-note" hidden>You are on a Mac. This installer only runs on Windows. The macOS version comes later.</p>
           <ul class="facts">
@@ -479,7 +480,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
         </div>
         <div class="os-card">
           <p class="eyebrow">macOS</p>
-          <h3>Ember for Mac</h3>
+          <h3>Kilnfire for Mac</h3>
           <p class="file">Not available yet</p>
           <button class="btn btn-lg btn-off" type="button" disabled>Coming later</button>
           <ul class="facts">
@@ -514,11 +515,11 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
             <li>Microsoft sign-in and changing the skin on your account</li>
             <li>macOS version</li>
             <li>Forge and NeoForge mod installs</li>
-            <li>An Ember menu inside the game, with a Mods tab</li>
+            <li>An Kilnfire menu inside the game, with a Mods tab</li>
           </ul>
         </div>
       </div>
-      <p class="status-note">Until Microsoft sign-in arrives, Ember plays with an offline player name. Singleplayer, LAN and servers that allow offline players work. For servers that need a Microsoft account, use the official Minecraft Launcher for now.</p>
+      <p class="status-note">Until Microsoft sign-in arrives, Kilnfire plays with an offline player name. Singleplayer, LAN and servers that allow offline players work. For servers that need a Microsoft account, use the official Minecraft Launcher for now.</p>
     </div>
   </section>
 
@@ -531,11 +532,11 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
       <div class="faq">
         <details>
           <summary>Do I need to own Minecraft?</summary>
-          <p>Ember starts Minecraft: Java Edition, which is a paid game from Mojang, and expects you to own it. Ember does not include the game. It downloads the game files from Mojang's servers.</p>
+          <p>Kilnfire starts Minecraft: Java Edition, which is a paid game from Mojang, and expects you to own it. Kilnfire does not include the game. It downloads the game files from Mojang's servers.</p>
         </details>
         <details>
           <summary>Can I join public servers?</summary>
-          <p>Not yet. Ember plays with an offline player name for now, because Microsoft sign-in needs Mojang's approval for the launcher. Singleplayer, LAN and servers that allow offline players work. Servers that need a Microsoft account have to wait for sign-in.</p>
+          <p>Not yet. Kilnfire plays with an offline player name for now, because Microsoft sign-in needs Mojang's approval for the launcher. Singleplayer, LAN and servers that allow offline players work. Servers that need a Microsoft account have to wait for sign-in.</p>
         </details>
         <details>
           <summary>Why does Windows warn me about the installer?</summary>
@@ -543,15 +544,15 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
         </details>
         <details>
           <summary>Can I change my skin on my account?</summary>
-          <p>Not from inside Ember yet. You can preview skins in Ember and upload the PNG file on minecraft.net.</p>
+          <p>Not from inside Kilnfire yet. You can preview skins in Kilnfire and upload the PNG file on minecraft.net.</p>
         </details>
         <details>
           <summary>Will there be a Mac version?</summary>
           <p>Yes, later. The Windows version comes first.</p>
         </details>
         <details>
-          <summary>How do I uninstall Ember?</summary>
-          <p>Open Windows Settings, go to Apps, find Ember and choose Uninstall.</p>
+          <summary>How do I uninstall Kilnfire?</summary>
+          <p>Open Windows Settings, go to Apps, find Kilnfire and choose Uninstall.</p>
         </details>
       </div>
     </div>
@@ -560,14 +561,14 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
 
 <footer>
   <div class="wrap foot">
-    <a class="logo" href="#top"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#flame" width="256" height="256"/></svg><span>Ember</span></a>
-    <p>Ember is an independent project. It is not made by, affiliated with or endorsed by Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Studios.</p>
+    <a class="logo" href="#top"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#mark" width="256" height="256"/></svg><span>Kilnfire</span></a>
+    <p>Kilnfire is an independent project. It is not made by, affiliated with or endorsed by Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Studios.</p>
   </div>
 </footer>
 
 <script>
-  // Paste the link to Ember-Installer.exe between the quotes once the file is uploaded.
-  var DOWNLOAD_URL = "https://github.com/SilverMaskk12/Ember-installer/releases/latest/download/Ember-Installer.exe";
+  // Paste the link to Kilnfire-Installer.exe between the quotes once the file is uploaded.
+  var DOWNLOAD_URL = "https://github.com/SilverMaskk12/Kilnfire-installer/releases/latest/download/Kilnfire-Installer.exe";
 
   (function () {
     var note = document.getElementById('dl-note');
