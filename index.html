@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ember is a Minecraft Java launcher with profiles, one-click optimization mods, a Modrinth mod library and a skin browser.">
+<title>Ember Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: one warm column. A tinted hero with the launcher drawn beside the pitch,
+   plain text blocks for features, one framed mod list, a real 3-step sequence, then the download panel. */
+:root {
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+
+  /* dark is the default look, matching the launcher */
+  --bg: #150f10;
+  --surface: #1e1617;
+  --surface-2: #281e1f;
+  --line: #3a2c2c;
+  --fg: #f6eee8;
+  --muted: #b3a39a;
+  --accent: #ff8a3d;
+  --accent-ink: #1d0d03;
+  --accent-text: #ff9d5c;
+  --glow: rgba(255, 138, 61, 0.2);
+  --glow-2: rgba(255, 195, 107, 0.09);
+  --focus: #ffc36b;
+
+  /* the drawing of the launcher keeps the launcher's own dark colors in both themes */
+  --m-bg: #0f0f13;
+  --m-side: #0b0b0e;
+  --m-card: #17171d;
+  --m-card-2: #1f1f27;
+  --m-line: #26262f;
+  --m-fg: #f3f3f7;
+  --m-muted: #9a9aab;
+  --m-green: #3ddc84;
+  --m-green-ink: #04200d;
+
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #fbf5ef;
+    --surface: #ffffff;
+    --surface-2: #f6ece3;
+    --line: #e6d5c8;
+    --fg: #25181a;
+    --muted: #6f5d56;
+    --accent-text: #b13f06;
+    --glow: rgba(255, 138, 61, 0.22);
+    --glow-2: rgba(255, 195, 107, 0.3);
+    --focus: #b13f06;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #fbf5ef;
+  --surface: #ffffff;
+  --surface-2: #f6ece3;
+  --line: #e6d5c8;
+  --fg: #25181a;
+  --muted: #6f5d56;
+  --accent-text: #b13f06;
+  --glow: rgba(255, 138, 61, 0.22);
+  --glow-2: rgba(255, 195, 107, 0.3);
+  --focus: #b13f06;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+p, h1, h2, h3, ul, ol, dl, dd, figure { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+section[id], header[id] { scroll-margin-top: 16px; }
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.band { padding-block: clamp(56px, 9vw, 104px); }
+.band-alt { background: var(--surface); }
+
+.eyebrow {
+  font: 500 0.78rem/1.3 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; letter-spacing: -0.015em; }
+h1 { font-weight: 800; font-size: clamp(2.7rem, 6.2vw, 4.7rem); line-height: 1.02; letter-spacing: -0.025em; }
+h2 { font-weight: 700; font-size: clamp(1.85rem, 3.5vw, 2.7rem); line-height: 1.1; }
+h3 { font-weight: 650; font-size: 1.2rem; line-height: 1.25; }
+.muted { color: var(--muted); }
+.section-head { display: flex; flex-direction: column; gap: 14px; max-width: 720px; margin-bottom: clamp(32px, 5vw, 56px); }
+.section-head p { color: var(--muted); max-width: 62ch; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.3rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 1rem/1.1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 28px var(--glow); filter: brightness(1.06); }
+.btn-lg { padding: 1rem 1.6rem; font-size: 1.05rem; }
+.btn-sm { padding: 0.55rem 1rem; font-size: 0.9rem; }
+.btn-off, .btn-off:hover {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--line);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  filter: none;
+}
+
+/* Top band: header + hero share one tinted ground that runs up under the phone's status bar */
+.top {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  background:
+    radial-gradient(900px 520px at 80% 8%, var(--glow), transparent 65%),
+    radial-gradient(700px 420px at 2% 0%, var(--glow-2), transparent 70%),
+    var(--bg);
+}
+.bar { display: flex; align-items: center; gap: 28px; padding-block: 20px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font: 800 1.35rem/1 var(--font-display); text-decoration: none; letter-spacing: -0.02em; }
+.logo svg { width: 30px; height: 30px; }
+.nav { display: flex; gap: 24px; margin-left: auto; }
+.nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+.nav a:hover { color: var(--fg); }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+  padding-block: clamp(28px, 6vw, 72px) clamp(56px, 8vw, 96px);
+}
+.hero-copy { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 48ch; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.fine { color: var(--muted); font-size: 0.9rem; }
+
+/* The launcher, drawn in HTML */
+.mock-win {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  min-height: 370px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--m-bg);
+  border: 1px solid var(--m-line);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  color: var(--m-fg);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.m-side { background: var(--m-side); border-right: 1px solid var(--m-line); padding: 16px 10px; display: flex; flex-direction: column; gap: 4px; }
+.m-brand { font: 800 16px/1 var(--font-display); padding: 4px 8px 16px; }
+.m-brand span { color: var(--accent); }
+.m-nav { padding: 8px 10px; border-radius: 8px; color: var(--m-muted); font-weight: 600; }
+.m-nav.on { color: var(--m-fg); background: rgba(255, 138, 61, 0.16); box-shadow: inset 3px 0 0 var(--accent); }
+.m-chip { margin-top: auto; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 10px; background: var(--m-card); border: 1px solid var(--m-line); }
+.m-chip i { width: 26px; height: 26px; border-radius: 6px; background: linear-gradient(135deg, #ff8a3d, #ffc36b); flex-shrink: 0; }
+.m-chip b { display: block; font-size: 12px; }
+.m-chip small { color: var(--m-muted); font-size: 11px; }
+.m-main { padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.m-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 160px;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  background: radial-gradient(260px 160px at 85% 30%, rgba(255, 138, 61, 0.35), transparent 70%), linear-gradient(135deg, #1c1523, #14141b);
+  border: 1px solid var(--m-line);
+}
+.m-hero small { color: var(--accent); font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.m-hero b { font: 700 24px/1.1 var(--font-display); }
+.m-hero svg { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 112px; height: 112px; }
+.m-profile { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: var(--m-card); border: 1px solid var(--accent); }
+.m-ico { width: 38px; height: 38px; border-radius: 10px; background: var(--m-card-2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.m-ico svg { width: 22px; height: 22px; }
+.m-profile div { flex: 1; min-width: 0; }
+.m-profile b { display: block; font-size: 14px; }
+.m-profile small { color: var(--m-muted); font-size: 11.5px; }
+.m-play { background: var(--m-green); color: var(--m-green-ink); font-weight: 700; padding: 8px 16px; border-radius: 8px; }
+.m-bar { padding: 12px; border-radius: 12px; background: var(--m-card); border: 1px solid var(--m-line); display: flex; flex-direction: column; gap: 8px; }
+.m-bar-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; }
+.m-track { height: 6px; border-radius: 99px; background: var(--m-card-2); overflow: hidden; }
+.m-fill { height: 100%; width: 64%; border-radius: 99px; background: linear-gradient(90deg, #ff8a3d, #ffc36b); }
+.mock figcaption { margin-top: 12px; color: var(--muted); font-size: 0.82rem; }
+
+/* Features */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 44px 36px; }
+.feature { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); min-width: 0; }
+.feature p { color: var(--muted); }
+
+/* Optimization list */
+.mods { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+.mod { padding: 16px 18px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mod dt { font: 500 0.95rem/1.3 var(--font-mono); color: var(--accent-text); }
+.mod dd { color: var(--muted); font-size: 0.95rem; }
+.opt-note { margin-top: 24px; color: var(--muted); max-width: 70ch; font-size: 0.95rem; }
+
+/* Steps */
+.steps { list-style: none; padding: 0; counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; }
+.step { counter-increment: step; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.step::before { content: counter(step); font: 800 3.4rem/1 var(--font-display); color: var(--accent-text); }
+.step p { color: var(--muted); }
+
+/* Download */
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.os-card { padding: clamp(22px, 3vw, 32px); border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; align-items: flex-start; min-width: 0; }
+.os-card.live { border-color: var(--accent); box-shadow: 0 18px 60px var(--glow); }
+.os-card h3 { font-size: 1.6rem; }
+.file { font: 500 0.85rem/1.3 var(--font-mono); color: var(--muted); overflow-wrap: anywhere; }
+.facts { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: 0.95rem; }
+.facts li { padding-left: 22px; position: relative; }
+.facts li::before { content: ""; position: absolute; left: 3px; top: 0.55em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.smart { padding: 14px 16px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); font-size: 0.92rem; color: var(--muted); }
+.smart b { color: var(--fg); }
+.notice { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--accent); color: var(--fg); font-size: 0.92rem; }
+
+/* Status */
+.status { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px; }
+.status h3 { margin-bottom: 16px; }
+.status ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.status li { padding-left: 26px; position: relative; color: var(--muted); }
+.status li::before { content: ""; position: absolute; left: 2px; top: 0.5em; width: 11px; height: 11px; border-radius: 50%; }
+.status .now li::before { background: var(--accent); }
+.status .next li::before { border: 2px solid var(--muted); }
+.status-note { margin-top: 32px; max-width: 70ch; color: var(--muted); }
+
+/* FAQ */
+.faq { max-width: 780px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font: 600 1.1rem/1.3 var(--font-display); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 400 1.6rem/1 var(--font-body); color: var(--accent-text); transition: transform 0.2s; flex-shrink: 0; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding-bottom: 20px; color: var(--muted); max-width: 65ch; }
+
+footer { padding-block: 40px 56px; border-top: 1px solid var(--line); }
+.foot { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; align-items: flex-start; }
+.foot p { color: var(--muted); font-size: 0.85rem; max-width: 62ch; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .nav { display: none; }
+  .bar .btn { margin-left: auto; }
+}
+@media (max-width: 520px) {
+  .mock-win { grid-template-columns: minmax(0, 1fr); }
+  .m-side { display: none; }
+  .m-hero svg { width: 88px; height: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="fl-a" x1="0" y1="28" x2="0" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd27a"/><stop offset="0.5" stop-color="#ff8a3d"/><stop offset="1" stop-color="#e8481b"/>
+    </linearGradient>
+    <linearGradient id="fl-b" x1="0" y1="108" x2="0" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#ffc36b"/>
+    </linearGradient>
+    <symbol id="flame" viewBox="0 0 256 256">
+      <path fill="url(#fl-a)" d="M128 28C150 70 205 100 205 160C205 205 170 232 128 232C86 232 51 205 51 160C51 128 70 108 86 92C88 112 98 124 110 128C104 96 112 58 128 28Z"/>
+      <path fill="url(#fl-b)" d="M128 108C140 134 170 150 170 184C170 210 152 224 128 224C104 224 86 210 86 184C86 160 108 146 128 108Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="top" id="top">
+  <header class="wrap bar">
+    <a class="logo" href="#top"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#flame" width="256" height="256"/></svg><span>Ember</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#optimization">Optimization</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="#get-ember">Download</a>
+  </header>
+
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <p class="eyebrow">A launcher for Minecraft: Java Edition</p>
+      <h1>Minecraft, already tuned.</h1>
+      <p class="lede">Pick a version, tick Optimization, press Play. Ember downloads the game, Fabric and the performance mods for you.</p>
+      <div class="cta-row">
+        <a class="btn btn-lg" data-download href="#get-ember">Download for Windows</a>
+        <button class="btn btn-lg btn-off" type="button" disabled>macOS comes later</button>
+      </div>
+      <p class="fine">Windows 10 and 11, 64-bit.</p>
+    </div>
+
+    <figure class="mock">
+      <div class="mock-win" aria-hidden="true">
+        <div class="m-side">
+          <div class="m-brand">Em<span>ber</span></div>
+          <div class="m-nav on">Home</div>
+          <div class="m-nav">Profiles</div>
+          <div class="m-nav">Mods</div>
+          <div class="m-nav">Skins</div>
+          <div class="m-nav">Settings</div>
+          <div class="m-chip"><i></i><div><b>Player</b><small>Offline mode</small></div></div>
+        </div>
+        <div class="m-main">
+          <div class="m-hero">
+            <small>Welcome back</small>
+            <b>Player</b>
+            <svg viewBox="0 0 256 256"><use href="#flame" width="256" height="256"/></svg>
+          </div>
+          <div class="m-profile">
+            <span class="m-ico"><svg viewBox="0 0 256 256"><use href="#flame" width="256" height="256"/></svg></span>
+            <div><b>Survival</b><small>1.21.11 · Fabric · Optimized</small></div>
+            <span class="m-play">Play</span>
+          </div>
+          <div class="m-bar">
+            <div class="m-bar-top"><span>Downloading mod: Sodium</span><span>64%</span></div>
+            <div class="m-track"><div class="m-fill"></div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Illustration of the Home screen.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<main>
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What Ember does</p>
+        <h2>Everything between the installer and the title screen</h2>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <p class="eyebrow">Profiles</p>
+          <h3>A profile for every setup</h3>
+          <p>Choose the Minecraft version and Vanilla or Fabric. Each profile keeps its own mods, so your survival world and your test setup never mix.</p>
+        </article>
+        <article class="feature">
+          <p class="eyebrow">Optimization</p>
+          <h3>Fast mods with one tick</h3>
+          <p>Tick Optimization and Ember installs Sodium, Lithium, FerriteCore and more for your exact version. The full list is below.</p>
+        </article>
+        <article class="feature">
+          <p class="eyebrow">On-screen counters</p>
+          <h3>Keys, CPS and FPS</h3>
+          <p>An optimized profile includes Modern Keystrokes, which shows pressed keys, clicks per second and frames per second while you play.</p>
+        </article>
+        <article class="feature">
+          <p class="eyebrow">Mods</p>
+          <h3>A mod library inside the launcher</h3>
+          <p>Search Modrinth, click Install and choose which profile gets the mod. Helper mods it depends on come along automatically.</p>
+        </article>
+        <article class="feature">
+          <p class="eyebrow">Skins</p>
+          <h3>Skins you can look at first</h3>
+          <p>Look up a player by name, load a PNG file, or browse SkinMC, NameMC and Planet Minecraft inside Ember. Downloaded skins appear on a 3D model that walks and turns.</p>
+        </article>
+        <article class="feature">
+          <p class="eyebrow">Control</p>
+          <h3>Progress, logs and a Stop button</h3>
+          <p>See what Ember is downloading, read the log if something fails, and press Stop to cancel a start or close the game.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="optimization">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Optimization</p>
+        <h2>One tick installs the fast mods</h2>
+        <p>Optimization works with Fabric profiles. Ember looks up each mod on Modrinth for the Minecraft version you picked, checks the file against its published checksum, and skips any mod that does not exist for that version.</p>
+      </div>
+      <dl class="mods">
+        <div class="mod"><dt>Sodium</dt><dd>A new rendering engine that raises frame rates.</dd></div>
+        <div class="mod"><dt>Lithium</dt><dd>Optimizes game logic and ticking.</dd></div>
+        <div class="mod"><dt>FerriteCore</dt><dd>Cuts memory use.</dd></div>
+        <div class="mod"><dt>Entity Culling</dt><dd>Skips drawing entities you cannot see.</dd></div>
+        <div class="mod"><dt>ImmediatelyFast</dt><dd>Speeds up HUD and text drawing.</dd></div>
+        <div class="mod"><dt>ModernFix</dt><dd>Faster startup and lower memory use.</dd></div>
+        <div class="mod"><dt>Fabric API</dt><dd>The library most Fabric mods depend on.</dd></div>
+        <div class="mod"><dt>Mod Menu</dt><dd>Lists your installed mods in the game menu.</dd></div>
+        <div class="mod"><dt>Modern Keystrokes</dt><dd>Keys, CPS, FPS and ping on screen.</dd></div>
+      </dl>
+      <p class="opt-note">Mods you install yourself from the Mods tab stay in place. Ember only removes the mods it installed.</p>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps to the game</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <h3>Install Ember</h3>
+          <p>Run the Windows installer. It adds a desktop shortcut and a Start menu entry.</p>
+        </li>
+        <li class="step">
+          <h3>Make a profile</h3>
+          <p>Choose the Minecraft version and the loader, and tick Optimization if you want the fast mods.</p>
+        </li>
+        <li class="step">
+          <h3>Press Play</h3>
+          <p>The first start downloads Java, the game and the mods, which takes a few minutes. Later starts reuse those files.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="get-ember">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Download</p>
+        <h2>Get Ember</h2>
+        <p>Choose your system. The Windows version is ready. The Mac version comes later.</p>
+      </div>
+      <div class="dl-grid">
+        <div class="os-card live">
+          <p class="eyebrow">Windows</p>
+          <h3>Ember for Windows</h3>
+          <p class="file">Ember-Installer.exe · version 0.1.0</p>
+          <a class="btn btn-lg" data-download href="#get-ember">Download for Windows</a>
+          <p class="notice" id="dl-note" hidden>The installer file has not been uploaded yet, so this button has no link. Check back soon.</p>
+          <p class="notice" id="os-note" hidden>You are on a Mac. This installer only runs on Windows. The macOS version comes later.</p>
+          <ul class="facts">
+            <li>Windows 10 and 11, 64-bit</li>
+            <li>Installs for your user only, no administrator rights needed</li>
+            <li>Adds a desktop shortcut and a Start menu entry</li>
+            <li>Needs an internet connection for the first start</li>
+          </ul>
+          <p class="smart"><b>If Windows says "Windows protected your PC":</b> the installer is not code-signed yet. Click More info, then Run anyway. Do this only for the file you downloaded from this page.</p>
+        </div>
+        <div class="os-card">
+          <p class="eyebrow">macOS</p>
+          <h3>Ember for Mac</h3>
+          <p class="file">Not available yet</p>
+          <button class="btn btn-lg btn-off" type="button" disabled>Coming later</button>
+          <ul class="facts">
+            <li>Planned after the Windows version is finished</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="status">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Status</p>
+        <h2>What works today and what is next</h2>
+      </div>
+      <div class="status">
+        <div class="now">
+          <h3>Works today</h3>
+          <ul>
+            <li>Windows installer with desktop shortcut</li>
+            <li>Vanilla and Fabric profiles for any release version</li>
+            <li>Optimization with the mods listed above</li>
+            <li>Modrinth search, and one-click install into a Fabric profile</li>
+            <li>Skin lookup, skin files, skin sites and a 3D preview</li>
+            <li>Offline player name</li>
+          </ul>
+        </div>
+        <div class="next">
+          <h3>Planned</h3>
+          <ul>
+            <li>Microsoft sign-in and changing the skin on your account</li>
+            <li>macOS version</li>
+            <li>Forge and NeoForge mod installs</li>
+            <li>An Ember menu inside the game, with a Mods tab</li>
+          </ul>
+        </div>
+      </div>
+      <p class="status-note">Until Microsoft sign-in arrives, Ember plays with an offline player name. Singleplayer, LAN and servers that allow offline players work. For servers that need a Microsoft account, use the official Minecraft Launcher for now.</p>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>Before you download</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Do I need to own Minecraft?</summary>
+          <p>Ember starts Minecraft: Java Edition, which is a paid game from Mojang, and expects you to own it. Ember does not include the game. It downloads the game files from Mojang's servers.</p>
+        </details>
+        <details>
+          <summary>Can I join public servers?</summary>
+          <p>Not yet. Ember plays with an offline player name for now, because Microsoft sign-in needs Mojang's approval for the launcher. Singleplayer, LAN and servers that allow offline players work. Servers that need a Microsoft account have to wait for sign-in.</p>
+        </details>
+        <details>
+          <summary>Why does Windows warn me about the installer?</summary>
+          <p>The installer is not code-signed yet, so Windows SmartScreen does not recognize it. Click More info, then Run anyway. Only do this for the file you downloaded from this page.</p>
+        </details>
+        <details>
+          <summary>Can I change my skin on my account?</summary>
+          <p>Not from inside Ember yet. You can preview skins in Ember and upload the PNG file on minecraft.net.</p>
+        </details>
+        <details>
+          <summary>Will there be a Mac version?</summary>
+          <p>Yes, later. The Windows version comes first.</p>
+        </details>
+        <details>
+          <summary>How do I uninstall Ember?</summary>
+          <p>Open Windows Settings, go to Apps, find Ember and choose Uninstall.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#flame" width="256" height="256"/></svg><span>Ember</span></a>
+    <p>Ember is an independent project. It is not made by, affiliated with or endorsed by Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Studios.</p>
+  </div>
+</footer>
+
+<script>
+  // Paste the link to Ember-Installer.exe between the quotes once the file is uploaded.
+  var DOWNLOAD_URL = "https://github.com/SilverMaskk12/Ember-installer/releases/latest/download/Ember-Installer.exe";
+
+  (function () {
+    var note = document.getElementById('dl-note');
+    document.querySelectorAll('[data-download]').forEach(function (a) {
+      if (DOWNLOAD_URL) {
+        a.href = DOWNLOAD_URL;
+        a.target = '_blank';
+        a.rel = 'noopener';
+      } else {
+        a.addEventListener('click', function () { note.hidden = false; });
+      }
+    });
+
+    var onMac = false;
+    try {
+      var ua = navigator.userAgent || '';
+      onMac = /Macintosh|Mac OS X/i.test(ua) && !/iPhone|iPad|iPod/i.test(ua);
+    } catch (e) { onMac = false; }
+    if (onMac) document.getElementById('os-note').hidden = false;
+  })();
+</script>
+
+</body>
+</html>
